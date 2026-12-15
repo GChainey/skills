@@ -1,0 +1,1081 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap');
+
+/* Daisy Assess's tokens (src/styles/tokens.css): Geist, zinc inks, the
+   dialog's muted grey, white cards on 1px #09090B1A edges. */
+.dsp {
+  & .ss-stage {
+    --gutter: 40px;
+    --ss-font: 'Geist', system-ui, sans-serif;
+    --ink: #09090b;
+    --ink-2: #52525b;
+    --ink-3: #71717a;
+    --faint: #a1a1aa;
+    --muted: #f4f4f5;
+    --edge: rgba(9, 9, 11, 0.1);
+    --edge-control: rgba(9, 9, 11, 0.12);
+    --edge-subtle: rgba(9, 9, 11, 0.06);
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--ss-well);
+    font-family: var(--ss-font);
+  }
+
+  /* Pinned, bottom bleed: a gutter from the top and both sides, off the
+     bottom below the composer */
+  .ds-app {
+    position: absolute;
+    top: var(--gutter);
+    left: var(--gutter);
+    width: 1040px;
+    height: 820px;
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .ds-dialog {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 368px;
+    height: 100%;
+    background: var(--muted);
+  }
+
+  /* ---- The form (filler) ---- */
+
+  .ds-form {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ds-form-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--edge);
+  }
+
+  .ds-title {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .ds-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+  }
+
+  .ds-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  .ds-section--open {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    height: auto;
+    padding: 0 16px 16px;
+  }
+
+  .ds-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+  }
+
+  .ds-table {
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  .ds-trow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 48px;
+    padding: 0 12px;
+  }
+
+  .ds-trow + .ds-trow {
+    border-top: 1px solid var(--edge);
+  }
+
+  .ds-tcell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* ---- The AI assistant column ---- */
+
+  .ds-ai {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-left: 1px solid var(--edge);
+  }
+
+  .ds-ai-head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 24px;
+  }
+
+  .ds-ai-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 20px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .ds-icon {
+    flex: none;
+    color: var(--ink-2);
+  }
+
+  .ds-tabs {
+    display: flex;
+    padding: 4px;
+    border-radius: 8px;
+    background: #e4e4e7;
+  }
+
+  .ds-tab {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 6px;
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .ds-tab[data-on] {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.08);
+  }
+
+  /* Bottom-anchored, as the real chat is: it grows up from the composer */
+  .ds-thread {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 0;
+    padding: 0 24px 16px;
+    overflow: hidden;
+    /* Older turns go up under the tabs, softly */
+    mask-image: linear-gradient(to bottom, transparent 0, #000 24px);
+  }
+
+  /* Turns space themselves, so a closed one takes no gap */
+  .ds-turn {
+    padding-top: 16px;
+  }
+
+  /* Rows that glide as the thread changes keep a layer, so their text
+     doesn't snap to whole pixels on the way */
+  .ds-empty,
+  .ds-turn {
+    will-change: transform;
+  }
+
+  .ds-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ds-empty-title {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .ds-suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ds-suggestion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge);
+    color: var(--ink);
+    font-size: 13px;
+    transition: background 0.15s ease;
+  }
+
+  .ds-suggestion > span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ds-suggestion[data-hover] {
+    background: #fafafa;
+  }
+
+  .ds-chev {
+    flex: none;
+    color: var(--faint);
+  }
+
+  .ds-q {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .ds-q span {
+    max-width: 92%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  /* AgentOrb: inline-flex items-center gap-2, the 20px orb, and a caption in
+     text-sm text-muted-foreground (the same size as the answer, as in the
+     product; this stage sets chat text at 13) */
+  .ds-orb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ds-orb-canvas {
+    flex: none;
+  }
+
+  .ds-orb-caption {
+    color: var(--ink-3);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  /* The answer and its sources: gap-4 between them, as the product */
+  .ds-answer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: ds-enter 500ms ease;
+  }
+
+  .ds-sources {
+    animation: ds-enter 500ms ease 500ms backwards;
+  }
+
+  .ds-stream {
+    margin: 0;
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-answer,
+    .ds-sources {
+      animation: none;
+    }
+  }
+
+  /* One grey shell: 4 inset, 4 apart, radius 12 (card 8 + 4) */
+  .ds-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(9, 9, 11, 0.05);
+    box-shadow: inset 0 0 0 1px var(--edge-subtle);
+  }
+
+  .ds-source {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge);
+    transition: box-shadow 0.25s ease;
+  }
+
+  .ds-source-name {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  .ds-source-meta {
+    margin-top: 4px;
+    color: var(--ink-2);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .ds-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 60px;
+    will-change: transform;
+    height: 24px;
+    margin-top: 8px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge-control);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 500;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+
+  .ds-view svg {
+    flex: none;
+  }
+
+  .ds-view[data-hover] {
+    background: var(--muted);
+  }
+
+  .ds-view[data-pressed] {
+    transform: scale(0.97);
+  }
+
+  .ds-composer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* The composer ends a gutter above the stage's edge; the window runs
+       off below it */
+    margin: 0 24px 80px;
+    padding: 12px 8px 8px 12px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  .ds-placeholder {
+    color: var(--ink-3);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .ds-composer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ds-send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--faint);
+    color: #fff;
+  }
+
+  .ds-rest {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .ds-rest--doc {
+    left: 900px;
+    top: 640px;
+  }
+
+  /* ---- View, in the app: a document dialog over the assessment ---- */
+
+  /* The product's overlay, bg-black/50; the assessment stays visible under it */
+  .dd-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .dd-scrim[data-show] {
+    opacity: 1;
+    transition-duration: 200ms;
+  }
+
+  /* Enters from scale 0.96 and transparent, 200ms ease-out, centred; leaves
+     the same way a little faster. No bounce. */
+  .dd-doc {
+    position: absolute;
+    /* Inset so the dimmed assessment shows on every side: nothing was replaced */
+    top: 72px;
+    left: 88px;
+    right: 88px;
+    z-index: 21;
+    display: flex;
+    flex-direction: column;
+    height: 630px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--edge);
+    opacity: 0;
+    transform: scale(0.96);
+    transform-origin: center;
+    pointer-events: none;
+    will-change: transform;
+    transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .dd-doc[data-show] {
+    opacity: 1;
+    transform: none;
+    transition-duration: 200ms;
+  }
+
+  .dd-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    /* One inset on every side: the title block sets the height (56) */
+    padding: 11px;
+    border-bottom: 1px solid var(--edge);
+  }
+
+  .dd-title {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .dd-name {
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dd-sub {
+    color: var(--ink-3);
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .dd-chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: #fef9c3;
+    color: #854d0e;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .dd-chip-mark {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: #facc15;
+  }
+
+  .dd-seg {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    height: 28px;
+    padding: 3px;
+    border-radius: 8px;
+    background: var(--muted);
+  }
+
+  .dd-seg-item {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 6px;
+    color: var(--ink-2);
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .dd-seg-item[data-on] {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.08);
+  }
+
+  .dd-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dd-close {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    color: var(--ink-2);
+    transition: background 0.15s ease, transform 0.12s ease;
+    will-change: transform;
+  }
+
+  .dd-close[data-hover] {
+    background: var(--muted);
+  }
+
+  .dd-close[data-pressed] {
+    transform: scale(0.97);
+  }
+
+  /* The grey the page sits on belongs to the body; the page is centred
+     in what the rail leaves */
+  .dd-body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    background: var(--muted);
+  }
+
+  /* Thumbnails: page 4 ringed in ink, its cited line in yellow */
+  .dd-rail {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 92px;
+    padding: 16px 0;
+    border-right: 1px solid var(--edge);
+    background: #fff;
+  }
+
+  .dd-thumb-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .dd-thumb {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 52px;
+    height: 74px;
+    padding: 8px 5px;
+    border-radius: 2px;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--edge);
+  }
+
+  .dd-thumb-wrap[data-on] .dd-thumb {
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+
+  .dd-tl {
+    flex: none;
+    height: 2px;
+    background: #e4e4e7;
+  }
+
+  .dd-tl--h {
+    height: 3px;
+    background: #d4d4d8;
+  }
+
+  .dd-tl--fig {
+    height: 10px;
+    background: var(--muted);
+  }
+
+  .dd-tl--mark {
+    height: 4px;
+    border-radius: 1px;
+    background: #fde047;
+  }
+
+  .dd-thumb-n {
+    color: var(--ink-3);
+    font-size: 11px;
+    line-height: 13px;
+  }
+
+  .dd-thumb-wrap[data-on] .dd-thumb-n {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* The page, fitted whole on the grey */
+  .dd-stage {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .dd-page {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+    width: 382px;
+    height: 540px;
+    padding: 38px 33px 33px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(9, 9, 11, 0.08), 0 1px 3px rgba(9, 9, 11, 0.06);
+    font-family: Arial, system-ui, sans-serif;
+  }
+
+  .dd-runhead,
+  .dd-foot {
+    color: #52525b;
+    font-size: 6.2px;
+    line-height: 9px;
+  }
+
+  .dd-h1 {
+    padding-top: 12px;
+    color: #18181b;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 16px;
+  }
+
+  .dd-h2 {
+    color: #18181b;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 12px;
+  }
+
+  .dd-p {
+    color: #27272a;
+    font-size: 7.9px;
+    line-height: 11.5px;
+  }
+
+  .dd-passage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dd-line {
+    display: block;
+    color: #18181b;
+    font-size: 7.9px;
+    line-height: 11.5px;
+    white-space: nowrap;
+    background-image: linear-gradient(#fde68a, #fde68a);
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    transition: background-size 380ms cubic-bezier(0.45, 0, 0.1, 1);
+  }
+
+  .dd-line[data-on] {
+    background-size: 100% 100%;
+  }
+
+  .dd-spacer {
+    flex: 1;
+  }
+
+  .dd-foot {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ---- The case page with Properties docked (case-shell, case-properties-sheet) ---- */
+
+  .sp-shell {
+    position: relative;
+    display: flex;
+    height: 100%;
+    background: #fafafa;
+  }
+
+  .sp-nav {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 48px;
+    padding: 16px 0;
+    border-right: 1px solid var(--edge);
+  }
+
+  .sp-page {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .sp-topbar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    height: 56px;
+    padding: 0 12px 0 24px;
+    border-bottom: 1px solid var(--edge);
+  }
+
+  .sp-crumb {
+    color: var(--ink-2);
+    font-size: 13px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+
+  .sp-crumb--here {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .sp-crumb-sep {
+    flex: none;
+    color: var(--faint);
+  }
+
+  /* The panel toggle, pressed while Properties is open */
+  .sp-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--muted);
+    box-shadow: inset 0 0 0 1px var(--edge-control);
+    color: var(--ink);
+  }
+
+  .sp-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px 24px;
+  }
+
+  .sp-head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sp-title {
+    color: var(--ink);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .sp-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sp-tabs {
+    display: flex;
+    gap: 24px;
+    border-bottom: 1px solid var(--edge);
+  }
+
+  .sp-tab {
+    padding-bottom: 10px;
+    color: var(--ink-2);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .sp-tab[data-on] {
+    color: var(--ink);
+    font-weight: 500;
+    box-shadow: inset 0 -2px 0 var(--ink);
+  }
+
+  .sp-stepper {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sp-pill {
+    /* Each pill hugs its label at this width; the row fills the measure */
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  .sp-pill[data-state='active'] {
+    box-shadow: inset 0 0 0 1px var(--ink), 0 1px 2px rgba(9, 9, 11, 0.08);
+  }
+
+  .sp-pill[data-state='locked'] {
+    opacity: 0.55;
+  }
+
+  .sp-ring {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--ink-3);
+    color: var(--ink-3);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sp-pill[data-state='done'] .sp-ring {
+    box-shadow: inset 0 0 0 1px var(--ink-2);
+    color: var(--ink-2);
+  }
+
+  .sp-pill[data-state='active'] .sp-ring {
+    background: var(--ink);
+    box-shadow: none;
+    color: #fff;
+  }
+
+  .sp-pill-label {
+    overflow: hidden;
+    color: var(--ink-3);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sp-pill[data-state='done'] .sp-pill-label {
+    color: var(--ink-2);
+  }
+
+  .sp-pill[data-state='active'] .sp-pill-label {
+    color: var(--ink);
+  }
+
+  .sp-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  .sp-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 4px;
+  }
+
+  .sp-card-title {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sp-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  /* Properties: 384 wide, full height, its title row level with the top bar */
+  .sp-panel {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 384px;
+    min-height: 0;
+    border-left: 1px solid var(--edge);
+    background: #fafafa;
+  }
+
+  .sp-panel-title {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--edge);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .sp-panel-tabs {
+    flex: none;
+    padding: 16px 24px;
+  }
+
+  .sp-panel .ds-tabs {
+    background: var(--muted);
+  }
+
+  .sp-panel .ds-composer {
+    margin: 0 24px 80px;
+  }
+
+  /* Source cards, excerpt first (Paper, Dialogs · Surfaces H, option E):
+     16 padding, white, 1px edge, radius 8, 8 apart. The quote leads in full
+     colour; the document is its citation beside View */
+  .sp-source {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  .sp-excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 20px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+
+  .sp-cite-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sp-cite {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--ink-2);
+    font-size: 12px;
+    line-height: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ds-view.sp-view {
+    flex: none;
+    width: auto;
+    margin-top: 0;
+    padding: 0 8px;
+  }
+
+  /* The New tab escape hatch in the document dialog's header */
+  .dd-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge-control);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}
+
+/* tailwindcss-animate's enter: from the fade-in opacity and the
+   slide-in-from-bottom-2 offset (0.5rem) to rest */
+@keyframes ds-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+  }
+}

@@ -4,3 +4,7 @@ dist/
 
 # The studio ships built, so it runs with no install
 !skills/html-recording/studio/dist/
+
+node_modules/
+.DS_Store
+.trash/

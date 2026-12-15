@@ -1,0 +1,539 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap');
+
+/* Daisy Assess's tokens (src/styles/tokens.css): Geist, zinc inks, the
+   dialog's muted grey, white cards on 1px #09090B1A edges. */
+.ds {
+  & .ss-stage {
+    --gutter: 40px;
+    --ss-font: 'Geist', system-ui, sans-serif;
+    --ink: #09090b;
+    --ink-2: #52525b;
+    --ink-3: #71717a;
+    --faint: #a1a1aa;
+    --muted: #f4f4f5;
+    --edge: rgba(9, 9, 11, 0.1);
+    --edge-control: rgba(9, 9, 11, 0.12);
+    --edge-subtle: rgba(9, 9, 11, 0.06);
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--ss-well);
+    font-family: var(--ss-font);
+  }
+
+  /* Pinned, bottom bleed: a gutter from the top and both sides, off the
+     bottom below the composer */
+  .ds-app {
+    position: absolute;
+    top: var(--gutter);
+    left: var(--gutter);
+    width: 720px;
+    height: 680px;
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .ds-dialog {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 368px;
+    height: 100%;
+    background: var(--muted);
+  }
+
+  /* ---- The form (filler) ---- */
+
+  .ds-form {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ds-form-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--edge);
+  }
+
+  .ds-title {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .ds-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+  }
+
+  .ds-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  .ds-section--open {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    height: auto;
+    padding: 0 16px 16px;
+  }
+
+  .ds-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+  }
+
+  .ds-table {
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  .ds-trow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 48px;
+    padding: 0 12px;
+  }
+
+  .ds-trow + .ds-trow {
+    border-top: 1px solid var(--edge);
+  }
+
+  .ds-tcell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* ---- The AI assistant column ---- */
+
+  .ds-ai {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-left: 1px solid var(--edge);
+  }
+
+  .ds-ai-head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 24px;
+  }
+
+  .ds-ai-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 20px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .ds-icon {
+    flex: none;
+    color: var(--ink-2);
+  }
+
+  .ds-tabs {
+    display: flex;
+    padding: 4px;
+    border-radius: 8px;
+    background: #e4e4e7;
+  }
+
+  .ds-tab {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 6px;
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .ds-tab[data-on] {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.08);
+  }
+
+  /* Bottom-anchored, as the real chat is: it grows up from the composer */
+  .ds-thread {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 0;
+    padding: 0 24px 16px;
+    overflow: hidden;
+    /* Older turns go up under the tabs, softly */
+    mask-image: linear-gradient(to bottom, transparent 0, #000 24px);
+  }
+
+  /* Turns space themselves, so a closed one takes no gap */
+  .ds-turn {
+    padding-top: 16px;
+  }
+
+  /* Rows that glide as the thread changes keep a layer, so their text
+     doesn't snap to whole pixels on the way */
+  .ds-empty,
+  .ds-turn {
+    will-change: transform;
+  }
+
+  .ds-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ds-empty-title {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .ds-suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ds-suggestion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge);
+    color: var(--ink);
+    font-size: 13px;
+    transition: background 0.15s ease;
+  }
+
+  .ds-suggestion > span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ds-suggestion[data-hover] {
+    background: #fafafa;
+  }
+
+  .ds-chev {
+    flex: none;
+    color: var(--faint);
+  }
+
+  .ds-q {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .ds-q span {
+    max-width: 92%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  /* AgentOrb: inline-flex items-center gap-2, the 20px orb, and a caption in
+     text-sm text-muted-foreground (the same size as the answer, as in the
+     product; this stage sets chat text at 13) */
+  .ds-orb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ds-orb-canvas {
+    flex: none;
+  }
+
+  .ds-orb-caption {
+    color: var(--ink-3);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  /* The answer and its sources: gap-4 between them, as the product */
+  .ds-answer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: ds-enter 500ms ease;
+  }
+
+  .ds-sources {
+    animation: ds-enter 500ms ease 500ms backwards;
+  }
+
+  .ds-stream {
+    margin: 0;
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-answer,
+    .ds-sources {
+      animation: none;
+    }
+  }
+
+  /* One grey shell: 4 inset, 4 apart, radius 12 (card 8 + 4) */
+  .ds-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(9, 9, 11, 0.05);
+    box-shadow: inset 0 0 0 1px var(--edge-subtle);
+  }
+
+  .ds-source {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge);
+    transition: box-shadow 0.25s ease;
+  }
+
+  .ds-source-name {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  .ds-source-meta {
+    margin-top: 4px;
+    color: var(--ink-2);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .ds-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 60px;
+    will-change: transform;
+    height: 24px;
+    margin-top: 8px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge-control);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 500;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+
+  .ds-view svg {
+    flex: none;
+  }
+
+  .ds-view[data-hover] {
+    background: var(--muted);
+  }
+
+  .ds-view[data-pressed] {
+    transform: scale(0.97);
+  }
+
+  .ds-composer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* The composer ends a gutter above the stage's edge; the window runs
+       off below it */
+    margin: 0 24px 80px;
+    padding: 12px 8px 8px 12px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  .ds-placeholder {
+    color: var(--ink-3);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .ds-composer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ds-send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--faint);
+    color: #fff;
+  }
+
+  /* ---- The document's tab, coming forward over the form ---- */
+
+  .ds-doc {
+    position: absolute;
+    top: 168px;
+    left: var(--gutter);
+    z-index: 10;
+    width: 328px;
+    height: 600px;
+    box-shadow: var(--ss-shadow-float);
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+    will-change: transform;
+    transition: opacity 0.3s ease, transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .ds-doc[data-show] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ds-doc-body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+  }
+
+  .ds-doc-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--edge);
+  }
+
+  .ds-doc-name {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  .ds-doc-status {
+    color: var(--ink-2);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .ds-page-wrap {
+    flex: 1;
+    padding: 16px;
+    background: var(--muted);
+  }
+
+  .ds-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--edge-subtle), 0 1px 2px rgba(9, 9, 11, 0.06);
+  }
+
+  .ds-para {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ds-h {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .ds-passage {
+    margin: 0;
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 22px;
+  }
+
+  /* The highlight draws across each line as the passage is found */
+  .ds-mark {
+    padding: 2px 0;
+    background-image: linear-gradient(#fde68a, #fde68a);
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition: background-size 0.7s cubic-bezier(0.45, 0, 0.1, 1);
+  }
+
+  .ds-mark[data-on] {
+    background-size: 100% 100%;
+  }
+
+  .ds-rest {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .ds-rest--doc {
+    left: 330px;
+    top: 620px;
+  }
+}
+
+/* tailwindcss-animate's enter: from the fade-in opacity and the
+   slide-in-from-bottom-2 offset (0.5rem) to rest */
+@keyframes ds-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+  }
+}

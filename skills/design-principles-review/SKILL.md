@@ -47,11 +47,11 @@ For each: verdict per variant — **Pass / Warn / Fail** — one concrete observ
 - One-line headline verdict (which variant wins and the 2–3 cross-cutting problems).
 - The 13-row table: `# | Principle | Variant A | Variant B | Fix`.
 - **Fix first**: 3–5 prioritised fixes.
-- Ask whether to put it in Paper.
+- If the design lives in Paper, don't ask: build the critique board in Paper too (section 5), next to the frames it reviews. A board is easier to follow than a chat table. Otherwise, ask whether to put it in Paper.
 
-## 5. In Paper (when asked) — never edit the user's frames
+## 5. In Paper (always, when the design is in Paper) — never edit the user's frames
 - **Critique board**: new artboard; the variants as `<x-paper-clone node-id=…>` at 1:1 inside `position:relative` 1440-wide wrappers, with numbered **pins** (24px circle, 2px white ring, 12/16 600 white number; pass #15803D, warn #B45309, fail #B91C1C) at measured frame coordinates; nudge ≤16px off text. Below: the principles table (definition under each name in 12/16 muted; verdict badges), then "Fix first".
-- **Fixes frame**: duplicate the best variant and apply the fix list; then re-screenshot and compare for regressions.
+- **Fixes frame — always, straight after the board**: don't stop at the insight. Duplicate the best variant, name it as the improved version, apply every "Fix first" item, then re-screenshot and compare for regressions. The review is only finished when the improved version exists next to the board.
 - Use agents in parallel for board + frame; give them exact specs and positions (stack artboards in clear canvas space, report final position).
 - Never edit the user's original frames: duplicate first, edit the copy (see the paper-safe-variation skill if installed).
 - No Paper? Do the same as an HTML board or a Figma page — the structure (pinned frames → principles table → fix first) is what matters.
